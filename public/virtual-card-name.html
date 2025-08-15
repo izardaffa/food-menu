@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hello World</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --cyan-300: oklch(86.5% 0.127 207.078);
+        --cyan-400: oklch(78.9% 0.154 211.53);
+        --cyan-500: oklch(71.5% 0.143 215.221);
+      }
+
+      * {
+        padding: 0;
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      .container {
+        background-color: oklch(95.6% 0.045 203.388);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+      }
+
+      .card {
+        overflow: hidden;
+        border-radius: 16px;
+        width: 250px;
+      }
+
+      .card-head {
+        background-color: white;
+        background-image: url(hatsune-miku.png);
+        background-size: cover;
+        background-position: top center;
+        background-repeat: no-repeat;
+        height: 300px;
+        position: relative;
+      }
+
+      .card-links {
+        display: flex;
+        justify-content: space-between;
+        padding: 0.5rem;
+        background-image: linear-gradient(black -350%, transparent);
+      }
+
+      .card-links a {
+        color: var(--cyan-500);
+      }
+
+      .card-links a:hover {
+        color: var(--cyan-400);
+      }
+
+      .card-header {
+        position: absolute;
+        width: 100%;
+        bottom: 0;
+        padding: 0.5rem;
+        color: white;
+        background-image: linear-gradient(transparent, black 150%);
+      }
+
+      .card-header h1 {
+        font-size: 20px;
+        font-weight: 500;
+        line-height: 1.5;
+      }
+
+      .card-header p {
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .card-body {
+        background-color: var(--cyan-400);
+        color: white;
+        padding: 1rem 1rem 1.5rem;
+      }
+
+      .card-body p {
+        text-align: justify;
+        margin-bottom: 1rem;
+      }
+
+      .tags span {
+        font-size: 12px;
+        border: 1px solid white;
+        border-radius: 20px;
+        padding: 0.25rem 0.5rem;
+        margin-right: 0.5rem;
+      }
+    </style>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Don't use this in production: -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="text/babel">
+      function MyApp() {
+        return (
+          <div className="container">
+            <Card />
+          </div>
+        );
+      }
+
+      function Card() {
+        return (
+          <div className="card">
+            <CardHead />
+            <CardBody />
+          </div>
+        );
+      }
+
+      function CardHead() {
+        return (
+          <div className="card-head">
+            <div className="card-links">
+              <div>
+                <a href="#">
+                  <i className="fa-brands fa-facebook"></i>
+                </a>
+                <a href="#">
+                  <i className="fa-brands fa-instagram"></i>
+                </a>
+                <a href="#">
+                  <i className="fa-brands fa-x-twitter"></i>
+                </a>
+              </div>
+
+              <div>
+                <a href="#">
+                  <i className="fa-brands fa-linkedin"></i>
+                </a>
+                <a href="#">
+                  <i className="fa-brands fa-github"></i>
+                </a>
+              </div>
+            </div>
+
+            <div className="card-header">
+              <h1>Hatsune Miku</h1>
+              <p>Vocaloid</p>
+            </div>
+          </div>
+        );
+      }
+
+      function CardBody() {
+        return (
+          <div className="card-body">
+            <p>
+              <b>Hatsune Miku (初音ミク)</b>, codenamed CV01, was the first
+              Japanese VOCALOID to be both developed and distributed by Crypton
+              Future Media, Inc..
+            </p>
+
+            <div className="tags">
+              <span>Vocaloid</span>
+              <span>J-Pop</span>
+            </div>
+          </div>
+        );
+      }
+
+      const container = document.getElementById("root");
+      const root = ReactDOM.createRoot(container);
+      root.render(<MyApp />);
+    </script>
+    <!--
+      Note: this page is a great way to try React but it's not suitable for production.
+      It slowly compiles JSX with Babel in the browser and uses a large development build of React.
+
+      Read this page for starting a new React project with JSX:
+      https://react.dev/learn/start-a-new-react-project
+
+      Read this page for adding React with JSX to an existing project:
+      https://react.dev/learn/add-react-to-an-existing-project
+    -->
+  </body>
+</html>
