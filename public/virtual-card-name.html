@@ -2,7 +2,8 @@
 <html>
   <head>
     <meta charset="UTF-8" />
-    <title>Hello World</title>
+    <title>Virtual Card Name</title>
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
@@ -90,7 +91,9 @@
         margin-bottom: 1rem;
       }
 
-      .tags span {
+      .tags a {
+        color: white;
+        text-decoration: none;
         font-size: 12px;
         border: 1px solid white;
         border-radius: 20px;
@@ -107,6 +110,38 @@
   <body>
     <div id="root"></div>
     <script type="text/babel">
+      const links = [
+        {
+          icon: "fa-facebook",
+          link: "https://facebook.com",
+        },
+        {
+          icon: "fa-instagram",
+          link: "https://instagram.com",
+        },
+        {
+          icon: "fa-x-twitter",
+          link: "https://x.com",
+        },
+        {
+          icon: "fa-linkedin",
+          link: "https://linkedin.com",
+        },
+        {
+          icon: "fa-github",
+          link: "https://github.com",
+        },
+      ];
+
+      const tags = [
+        {
+          text: "Vocaloid",
+        },
+        {
+          text: "J-Pop",
+        },
+      ];
+
       function MyApp() {
         return (
           <div className="container">
@@ -124,29 +159,40 @@
         );
       }
 
+      function SocialLink({ icon, link }) {
+        return (
+          <a href={link} target="_blank">
+            <i className={`fa-brands ${icon}`}></i>
+          </a>
+        );
+      }
+
+      function TagsLink({ text }) {
+        return (
+          <a href={`https://www.google.com/search?q=${text}`} target="_blank">
+            {text}
+          </a>
+        );
+      }
+
       function CardHead() {
+        const middleIndex = Math.floor(links.length / 2);
+        const leftLink = links.slice(0, middleIndex + 1);
+        const rightLink = links.slice(middleIndex + 1);
+
         return (
           <div className="card-head">
             <div className="card-links">
               <div>
-                <a href="#">
-                  <i className="fa-brands fa-facebook"></i>
-                </a>
-                <a href="#">
-                  <i className="fa-brands fa-instagram"></i>
-                </a>
-                <a href="#">
-                  <i className="fa-brands fa-x-twitter"></i>
-                </a>
+                {leftLink.map((data, index) => (
+                  <SocialLink icon={data.icon} link={data.link} key={index} />
+                ))}
               </div>
 
               <div>
-                <a href="#">
-                  <i className="fa-brands fa-linkedin"></i>
-                </a>
-                <a href="#">
-                  <i className="fa-brands fa-github"></i>
-                </a>
+                {rightLink.map((data, index) => (
+                  <SocialLink icon={data.icon} link={data.link} key={index} />
+                ))}
               </div>
             </div>
 
@@ -168,8 +214,9 @@
             </p>
 
             <div className="tags">
-              <span>Vocaloid</span>
-              <span>J-Pop</span>
+              {tags.map((data, index) => (
+                <TagsLink text={data.text} />
+              ))}
             </div>
           </div>
         );
